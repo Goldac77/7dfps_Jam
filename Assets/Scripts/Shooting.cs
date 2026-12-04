@@ -16,6 +16,7 @@ public class Shooting : MonoBehaviour
     [SerializeField] Camera mainCamera;
     [SerializeField] float raycastDistance;
     [SerializeField] LayerMask interactableLayers;
+    [SerializeField] ParticleSystem muzzleFlash;
 
     void OnValidate()
     {
@@ -42,6 +43,7 @@ public class Shooting : MonoBehaviour
         if (shootButton.action.WasPressedThisFrame())
         {
             Debug.Log($"Shoot!");
+            muzzleFlash.Play();
 
             //Fire raycast center of screen (where crosshair is)
             Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
