@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 public class Shooting : MonoBehaviour
@@ -15,8 +16,18 @@ public class Shooting : MonoBehaviour
     [Header("Shooting Settings")]
     [SerializeField] Camera mainCamera;
     [SerializeField] float raycastDistance;
-    [SerializeField] LayerMask interactableLayers;
+    [SerializeField] LayerMask enemyLayers;
+    [SerializeField] LayerMask decalLayers;
     [SerializeField] ParticleSystem muzzleFlash;
+
+    [Space]
+    [SerializeField] DecalProjector bulletDecalPrefab;
+    [SerializeField] float bulletDecalLifetime;
+    [SerializeField] float decalOffset;
+
+    [Header("ADS Settings")]
+    [SerializeField] GameObject adsCamera;
+    [SerializeField] GameObject defaultCamera;
 
     void OnValidate()
     {
@@ -35,6 +46,16 @@ public class Shooting : MonoBehaviour
             Debug.LogWarning($"{this} reload button has not been assigned");
         }
 
+        if(adsCamera == null)
+        {
+            Debug.LogWarning($"{this} ADS Camera has not been assigned");
+        }
+
+        if(defaultCamera == null)
+        {
+            Debug.LogWarning($"{this} Default Follow Camera has not been assigned");
+        }
+
         crosshair.color = crosshairColor;
     }
 
@@ -42,24 +63,73 @@ public class Shooting : MonoBehaviour
     {
         if (shootButton.action.WasPressedThisFrame())
         {
-            Debug.Log($"Shoot!");
-            muzzleFlash.Play();
+            ShootLogic();
 
-            //Fire raycast center of screen (where crosshair is)
-            Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-
-            if (Physics.Raycast(ray, out RaycastHit hitInfo, raycastDistance, interactableLayers))
-            {
-                Debug.Log("Hit object: " + hitInfo.collider.name);
-
-                Debug.DrawLine(ray.origin, hitInfo.point, Color.green);
-            }
-            else
-            {
-                Debug.DrawRay(ray.origin, ray.direction * raycastDistance, Color.red);
-            }
-
-            //Add decal if raycast hit
+            //Add audio here, or before the shoot??
         }
+
+        if(ADSButton.action.IsPressed())
+        {
+            EnableADS();
+        }
+        else
+        {
+            DisableADS();
+        }
+    }
+
+    void ShootLogic()
+    {
+        Debug.Log($"Shoot!");
+        muzzleFlash.Play();
+
+        //Fire raycast center of screen (where crosshair is)
+        Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+
+        if (Physics.Raycast(ray, out RaycastHit enemyHitInfo, raycastDistance, enemyLayers))
+        {
+            Debug.Log("Hit object: " + enemyHitInfo.collider.name);
+
+            Debug.DrawLine(ray.origin, enemyHitInfo.point, Color.green);
+        }
+        else if(Physics.Raycast(ray, out RaycastHit inanimateHitInfo, raycastDistance, decalLayers))
+        {
+            //Use decals for non-enemy objects, like walls, etc
+            //Consider pooling this
+            Quaternion rot = Quaternion.LookRotation(-inanimateHitInfo.normal);
+            DecalProjector decal = Instantiate(bulletDecalPrefab, inanimateHitInfo.point + (inanimateHitInfo.normal * decalOffset), rot);
+
+            decal.transform.SetParent(inanimateHitInfo.transform, true);
+
+            Destroy(decal, bulletDecalLifetime);
+
+            Debug.DrawLine(ray.origin, inanimateHitInfo.point, Color.blue);
+        }
+        else
+        {
+            Debug.DrawRay(ray.origin, ray.direction * raycastDistance, Color.red);
+        }
+    }
+
+    void EnableADS()
+    {
+        if(adsCamera.activeInHierarchy)
+        {
+           return; 
+        }
+
+        defaultCamera.SetActive(false);
+        adsCamera.SetActive(true);
+    }
+
+    void DisableADS()
+    {
+        if(defaultCamera.activeInHierarchy)
+        {
+            return;
+        }
+
+        adsCamera.SetActive(false);
+        defaultCamera.SetActive(true);
     }
 }
