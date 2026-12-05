@@ -33,27 +33,27 @@ public class Shooting : MonoBehaviour
     {
         if (shootButton == null)
         {
-            Debug.LogWarning($"{this} shoot button has not been assigned");
+            Debug.LogError($"{this} shoot button has not been assigned");
         }
 
         if (ADSButton == null)
         {
-            Debug.LogWarning($"{this} ADS button has not been assigned");
+            Debug.LogError($"{this} ADS button has not been assigned");
         }
 
         if (reloadButton == null)
         {
-            Debug.LogWarning($"{this} reload button has not been assigned");
+            Debug.LogError($"{this} reload button has not been assigned");
         }
 
         if(adsCamera == null)
         {
-            Debug.LogWarning($"{this} ADS Camera has not been assigned");
+            Debug.LogError($"{this} ADS Camera has not been assigned");
         }
 
         if(defaultCamera == null)
         {
-            Debug.LogWarning($"{this} Default Follow Camera has not been assigned");
+            Debug.LogError($"{this} Default Follow Camera has not been assigned");
         }
 
         crosshair.color = crosshairColor;
@@ -89,6 +89,8 @@ public class Shooting : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit enemyHitInfo, raycastDistance, enemyLayers))
         {
             Debug.Log("Hit object: " + enemyHitInfo.collider.name);
+
+            //Use blood splatter here
 
             Debug.DrawLine(ray.origin, enemyHitInfo.point, Color.green);
         }
