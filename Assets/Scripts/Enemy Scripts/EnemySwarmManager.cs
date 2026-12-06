@@ -15,6 +15,7 @@ public class EnemySwarmManager : MonoBehaviour
 
     [Header("Player Settings")]
     [SerializeField] GameObject player;
+    public GameObject playerObject => player;
 
     void OnValidate()
     {
@@ -59,7 +60,6 @@ public class EnemySwarmManager : MonoBehaviour
     void Start()
     {
         Invoke(nameof(SpawnEnemies), 5f);
-        Invoke(nameof(SpawnEnemies), 120f);
     }
 
 
@@ -83,7 +83,8 @@ public class EnemySwarmManager : MonoBehaviour
             {
                 if (!pointScript.IsZoneOccupied())
                 {
-                    Instantiate(enemyPrefab, point.position, Quaternion.identity);
+                    GameObject enemy = Instantiate(enemyPrefab, point.position, Quaternion.identity);
+                    enemy.GetComponent<AiNavigation>().SetupEnemy(this);
                     lastSpawnedPoint = point;
                     Debug.Log($"{this} Enemy spawned at {point.transform.name}");
                 }

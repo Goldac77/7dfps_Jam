@@ -90,6 +90,8 @@ public class Shooting : MonoBehaviour
         {
             Debug.Log("Hit object: " + enemyHitInfo.collider.name);
 
+            Destroy(enemyHitInfo.transform.gameObject);
+
             //Use blood splatter here
 
             Debug.DrawLine(ray.origin, enemyHitInfo.point, Color.green);
