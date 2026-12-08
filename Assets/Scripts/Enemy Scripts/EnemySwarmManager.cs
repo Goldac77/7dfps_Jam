@@ -14,6 +14,7 @@ public class EnemySwarmManager : MonoBehaviour
     [SerializeField] float spawnDistance;
 
     [Header("Player Settings")]
+    [SerializeField] Transform mainCamera;
     [SerializeField] GameObject player;
     public GameObject playerObject => player;
 
@@ -85,6 +86,8 @@ public class EnemySwarmManager : MonoBehaviour
                 {
                     GameObject enemy = Instantiate(enemyPrefab, point.position, Quaternion.identity);
                     enemy.GetComponent<AiNavigation>().SetupEnemy(this);
+                    enemy.GetComponent<HealthSystem>().AssignCamera(mainCamera);
+
                     lastSpawnedPoint = point;
                     Debug.Log($"{this} Enemy spawned at {point.transform.name}");
                 }

@@ -14,6 +14,7 @@ public class Shooting : MonoBehaviour
     [SerializeField] InputActionReference reloadButton;
 
     [Header("Shooting Settings")]
+    [SerializeField] float damageAmount;
     [SerializeField] Camera mainCamera;
     [SerializeField] float raycastDistance;
     [SerializeField] LayerMask enemyLayers;
@@ -89,10 +90,10 @@ public class Shooting : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit enemyHitInfo, raycastDistance, enemyLayers))
         {
             Debug.Log("Hit object: " + enemyHitInfo.collider.name);
-
-            Destroy(enemyHitInfo.transform.gameObject);
-
             //Use blood splatter here
+
+            //reduce enemy health
+            enemyHitInfo.transform.GetComponent<HealthSystem>().TakeDamage(damageAmount);
 
             Debug.DrawLine(ray.origin, enemyHitInfo.point, Color.green);
         }
