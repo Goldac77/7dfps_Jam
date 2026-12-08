@@ -81,6 +81,7 @@ public class Shooting : MonoBehaviour
 
     void ShootLogic()
     {
+        //play shooting sound here
         Debug.Log($"Shoot!");
         muzzleFlash.Play();
 

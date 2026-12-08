@@ -44,10 +44,11 @@ public class EnemySwarmManager : MonoBehaviour
         }
     }
 
-#if UNITY_EDITOR
+
     //Remove empty points in the list
     void RefreshSpawnPoints()
     {
+#if UNITY_EDITOR
         for (int i = spawnPoints.Count - 1; i >= 0; i--)
         {
             if (spawnPoints[i] == null)
@@ -55,8 +56,9 @@ public class EnemySwarmManager : MonoBehaviour
                 spawnPoints.RemoveAt(i);
             }
         }
-    }
 #endif
+    }
+
 
     void Start()
     {

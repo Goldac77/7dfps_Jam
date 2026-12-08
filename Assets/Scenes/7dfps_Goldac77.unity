@@ -6162,6 +6162,19 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   healthBar: {fileID: 1470900139}
+  damageOverlay: {fileID: 952718414}
+  maxDamageOverlayOpacity: 100
+--- !u!114 &952718414 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1294262471357607890, guid: 6947a5a4e0655044a8c1b995ab38a51d, type: 3}
+  m_PrefabInstance: {fileID: 7187679715100883858}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &956785080
 PrefabInstance:
   m_ObjectHideFlags: 0
