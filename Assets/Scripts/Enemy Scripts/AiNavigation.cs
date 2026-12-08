@@ -4,8 +4,9 @@ using UnityEngine.AI;
 
 public class AiNavigation : MonoBehaviour
 {
-    [SerializeField] EnemySwarmManager _enemySwarmManager;
+    EnemySwarmManager _enemySwarmManager;
     [SerializeField] NavMeshAgent agent;
+    Vector3 currentVelocity;
     GameObject player;
     [SerializeField] float trackingInterval = 2f;
 
@@ -32,5 +33,20 @@ public class AiNavigation : MonoBehaviour
             agent.SetDestination(player.transform.position);
         }
     }
+
+    public void ReactToDamage(float staggerDuration)
+    {
+        currentVelocity = agent.velocity;
+        agent.velocity = Vector3.zero;
+
+        Invoke(nameof(ResetVelocity), staggerDuration);
+    }
+    
+
+    void ResetVelocity()
+    {
+        agent.velocity = currentVelocity;
+    }
+
 
 }

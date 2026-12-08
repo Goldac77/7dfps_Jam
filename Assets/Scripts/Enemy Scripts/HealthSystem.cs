@@ -4,10 +4,12 @@ using UnityEngine.UI;
 
 public class HealthSystem : MonoBehaviour
 {
+    [SerializeField] AiNavigation aiNavigation;
     [SerializeField] float maxHealth;
-    [SerializeField] float currentHealth;
+    float currentHealth;
     [SerializeField] Image healthBar;
     [SerializeField] BillboardCanvas billboardCanvas;
+    [SerializeField] float damageStaggerDuration = 1f;
 
     public void AssignCamera(Transform camera)
     {
@@ -28,6 +30,7 @@ public class HealthSystem : MonoBehaviour
     public void TakeDamage(float damageAmount)
     {
         currentHealth -= damageAmount;
+        aiNavigation.ReactToDamage(damageStaggerDuration);
 
         if(currentHealth <= 0)
         {

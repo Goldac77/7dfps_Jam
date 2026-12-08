@@ -371,10 +371,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4f51f04ac930bc4c8aff1b59ce7970f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
+  aiNavigation: {fileID: 641375849550767525}
   maxHealth: 100
-  currentHealth: 0
   healthBar: {fileID: 8044646599096670395}
   billboardCanvas: {fileID: 5308987562059893094}
+  damageStaggerDuration: 1
 --- !u!114 &641375849550767525
 MonoBehaviour:
   m_ObjectHideFlags: 0
