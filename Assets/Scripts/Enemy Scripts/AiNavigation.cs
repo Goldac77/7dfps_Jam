@@ -6,6 +6,7 @@ public class AiNavigation : MonoBehaviour
 {
     EnemySwarmManager _enemySwarmManager;
     [SerializeField] NavMeshAgent agent;
+    [SerializeField] AiAttack aiAttack;
     Vector3 currentVelocity;
     GameObject player;
     [SerializeField] float trackingInterval = 2f;
@@ -15,6 +16,7 @@ public class AiNavigation : MonoBehaviour
         _enemySwarmManager = enemySwarmManager;
 
         player = _enemySwarmManager.playerObject;
+        aiAttack.ReferenceSwarmManager(_enemySwarmManager);
         agent = GetComponent<NavMeshAgent>();
     }
 
