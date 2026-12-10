@@ -6,6 +6,7 @@ public class HealthSystem : MonoBehaviour
 {
     [SerializeField] AiNavigation aiNavigation;
     [SerializeField] ParticleSystem damageParticle;
+    [SerializeField] ParticleSystem deathParticle;
     [SerializeField] float maxHealth;
     float currentHealth;
     [SerializeField] Image healthBar;
@@ -37,7 +38,7 @@ public class HealthSystem : MonoBehaviour
         if (currentHealth <= 0)
         {
             //Destroy enemy here. Make em explode??
-            Destroy(gameObject);
+            DeathSequence();
         }
     }
 
@@ -49,5 +50,13 @@ public class HealthSystem : MonoBehaviour
         // Restart, in case it's still playing from the last shot
         damageParticle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         damageParticle.Play(true);
+    }
+
+    void DeathSequence()
+    {
+        deathParticle.transform.SetParent(null);
+        deathParticle.Play();
+
+        Destroy(gameObject);
     }
 }
