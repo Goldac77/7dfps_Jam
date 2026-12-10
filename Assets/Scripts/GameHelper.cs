@@ -1,0 +1,19 @@
+using UnityEngine;
+
+public class GameHelper : MonoBehaviour
+{
+    public static Transform Character;
+
+    void Awake()
+    {
+        //Trying to find Character Transform By Any Attached Script to Character.
+        Character = FindAnyObjectByType<MatchCameraRotation>().transform.parent;
+    }
+    public void CallFractureBatched(Transform parent)
+    {
+        foreach (var item in parent.GetComponentsInChildren<Fracture>())
+        {
+            item.CauseFracture();
+        }
+    }
+}
