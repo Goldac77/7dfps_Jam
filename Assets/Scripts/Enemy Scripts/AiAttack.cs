@@ -11,8 +11,6 @@ public class AiAttack : MonoBehaviour
     [SerializeField] float firingDuration;
     [SerializeField] float firingInterval;
     GameObject player;
-    [SerializeField] LayerMask playerLayer;
-    [SerializeField] LayerMask nonPlayerLayer;
 
     void OnValidate()
     {

@@ -6076,7 +6076,6 @@ GameObject:
   - component: {fileID: 920922053}
   - component: {fileID: 920922054}
   - component: {fileID: 920922055}
-  - component: {fileID: 920922056}
   - component: {fileID: 920922057}
   m_Layer: 8
   m_Name: Scripts
@@ -6159,23 +6158,6 @@ MonoBehaviour:
   defaultAmplitude: 0.5
   maxFrequencyGain: 2.5
   defaultFrequencyGain: 0.3
---- !u!114 &920922056
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 920922052}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10e9096799ddfa64f91071c3aeff3efe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthSystem
-  maxHealth: 100
-  currentHealth: 0
-  healthBar: {fileID: 1470900139}
-  damageOverlay: {fileID: 952718414}
-  maxDamageOverlayOpacity: 100
 --- !u!114 &920922057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7112,7 +7094,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8002264680419333305, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
       insertIndex: 1
       addedObject: {fileID: 1886452249}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4416926081852918481, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1762682267}
   m_SourcePrefab: {fileID: 100100000, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
 --- !u!114 &1762682259 stripped
 MonoBehaviour:
@@ -7152,6 +7137,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e54e5a728a9234ab24fcf1460ed8a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!143 &1762682265 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 4416926081852918491, guid: 64dce48905ffd9b4293e595fa6941544, type: 3}
+  m_PrefabInstance: {fileID: 1762682258}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1762682267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155998429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10e9096799ddfa64f91071c3aeff3efe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthSystem
+  maxHealth: 100
+  currentHealth: 0
+  damageValue: 10
+  healthBar: {fileID: 1470900139}
+  damageOverlay: {fileID: 952718414}
+  maxDamageOverlayOpacity: 100
+  characterController: {fileID: 1762682265}
+  scripts: {fileID: 920922052}
+  thirdPersonController: {fileID: 1762682263}
 --- !u!1 &1764214107
 GameObject:
   m_ObjectHideFlags: 0

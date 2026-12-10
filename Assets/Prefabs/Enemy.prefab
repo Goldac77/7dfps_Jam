@@ -3915,11 +3915,11 @@ ParticleSystem:
     radiusScale: 0.2
     collidesWith:
       serializedVersion: 2
-      m_Bits: 384
+      m_Bits: 256
     maxCollisionShapes: 256
     quality: 0
     voxelSize: 0.5
-    collisionMessages: 0
+    collisionMessages: 1
     collidesWithDynamic: 1
     interiorCollisions: 0
   TriggerModule:
@@ -10116,12 +10116,6 @@ MonoBehaviour:
   projectileVelocity: 50
   firingDuration: 2
   firingInterval: 2
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  nonPlayerLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!1 &8685560434053119740
 GameObject:
   m_ObjectHideFlags: 0
