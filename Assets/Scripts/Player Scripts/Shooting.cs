@@ -127,7 +127,7 @@ public class Shooting : MonoBehaviour
             //Use blood splatter here
 
             //reduce enemy health
-            enemyHitInfo.transform.GetComponent<HealthSystem>().TakeDamage(damageAmount);
+            enemyHitInfo.transform.GetComponent<HealthSystem>().TakeDamage(enemyHitInfo.point, enemyHitInfo.normal, damageAmount);
 
             Debug.DrawLine(ray.origin, enemyHitInfo.point, Color.green);
         }
