@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
@@ -14,12 +15,23 @@ public class Shooting : MonoBehaviour
     [SerializeField] InputActionReference reloadButton;
 
     [Header("Shooting Settings")]
+    [SerializeField] float fireRate = 10f;
+    [SerializeField] float minShake = 0.5f;
+    [SerializeField] float maxShake = 1.5f;
+    [SerializeField] float timeToMaxShake = 1.5f;
+    [SerializeField] float shakeRecoveryTime = 0.3f;
+    float heat;
+    float nextFireTime;
+    bool shootHeldDown;
+
+    [Space]
     [SerializeField] float damageAmount;
     [SerializeField] Camera mainCamera;
     [SerializeField] float raycastDistance;
     [SerializeField] LayerMask enemyLayers;
     [SerializeField] LayerMask decalLayers;
     [SerializeField] ParticleSystem muzzleFlash;
+    [SerializeField] CinemachineImpulseSource cinemachineImpulseSource;
 
     [Space]
     [SerializeField] DecalProjector bulletDecalPrefab;
@@ -47,14 +59,19 @@ public class Shooting : MonoBehaviour
             Debug.LogError($"{this} reload button has not been assigned");
         }
 
-        if(adsCamera == null)
+        if (adsCamera == null)
         {
             Debug.LogError($"{this} ADS Camera has not been assigned");
         }
 
-        if(defaultCamera == null)
+        if (defaultCamera == null)
         {
             Debug.LogError($"{this} Default Follow Camera has not been assigned");
+        }
+
+        if (cinemachineImpulseSource == null)
+        {
+            cinemachineImpulseSource = GetComponent<CinemachineImpulseSource>();
         }
 
         crosshair.color = crosshairColor;
@@ -62,14 +79,26 @@ public class Shooting : MonoBehaviour
 
     void Update()
     {
-        if (shootButton.action.WasPressedThisFrame())
+        if (shootButton.action.IsPressed())
         {
-            ShootLogic();
-
-            //Add audio here, or before the shoot??
+            shootHeldDown = true;
+        }
+        else
+        {
+            shootHeldDown = false;
         }
 
-        if(ADSButton.action.IsPressed())
+        float target = shootHeldDown ? 1f : 0f;
+        float duration = shootHeldDown ? timeToMaxShake : shakeRecoveryTime;
+        heat = Mathf.MoveTowards(heat, target, Time.deltaTime / duration);
+
+        if (shootHeldDown && Time.time >= nextFireTime)
+        {
+            nextFireTime = Time.time + 1f / fireRate;
+            ShootLogic();
+        }
+
+        if (ADSButton.action.IsPressed())
         {
             EnableADS();
         }
@@ -85,6 +114,10 @@ public class Shooting : MonoBehaviour
         Debug.Log($"Shoot!");
         muzzleFlash.Play();
 
+        //Camera shake here
+        float force = Mathf.Lerp(minShake, maxShake, heat);
+        cinemachineImpulseSource.GenerateImpulseWithForce(force);
+
         //Fire raycast center of screen (where crosshair is)
         Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
@@ -98,7 +131,7 @@ public class Shooting : MonoBehaviour
 
             Debug.DrawLine(ray.origin, enemyHitInfo.point, Color.green);
         }
-        else if(Physics.Raycast(ray, out RaycastHit inanimateHitInfo, raycastDistance, decalLayers))
+        else if (Physics.Raycast(ray, out RaycastHit inanimateHitInfo, raycastDistance, decalLayers))
         {
             //Use decals for non-enemy objects, like walls, etc
             //Consider pooling this
@@ -119,9 +152,9 @@ public class Shooting : MonoBehaviour
 
     void EnableADS()
     {
-        if(adsCamera.activeInHierarchy)
+        if (adsCamera.activeInHierarchy)
         {
-           return; 
+            return;
         }
 
         defaultCamera.SetActive(false);
@@ -130,7 +163,7 @@ public class Shooting : MonoBehaviour
 
     void DisableADS()
     {
-        if(defaultCamera.activeInHierarchy)
+        if (defaultCamera.activeInHierarchy)
         {
             return;
         }
