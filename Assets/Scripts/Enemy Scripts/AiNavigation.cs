@@ -10,6 +10,8 @@ public class AiNavigation : MonoBehaviour
     Vector3 currentVelocity;
     GameObject player;
     [SerializeField] float trackingInterval = 2f;
+    [SerializeField] float turnSpeed = 360f;
+    [SerializeField] float turnRange = 3f;
 
     public void SetupEnemy(EnemySwarmManager enemySwarmManager)
     {
@@ -36,6 +38,36 @@ public class AiNavigation : MonoBehaviour
         }
     }
 
+    void LateUpdate()
+    {
+        FacePlayer();
+    }
+
+    void FacePlayer()
+    {
+        if (player == null)
+        {
+            return;
+        } 
+
+        Vector3 direction = player.transform.position - transform.position;
+        direction.y = 0f;
+
+        bool isClose = direction.magnitude <= turnRange;
+        bool isStopped = agent.velocity.sqrMagnitude < 0.05f;
+        bool shouldFace = isClose || isStopped;
+
+        agent.updateRotation = !shouldFace;
+
+        if (!shouldFace || direction.sqrMagnitude < 0.001f)
+        {
+            return;
+        } 
+
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
+    }
+
     public void ReactToDamage(float staggerDuration)
     {
         currentVelocity = agent.velocity;
@@ -43,7 +75,7 @@ public class AiNavigation : MonoBehaviour
 
         Invoke(nameof(ResetVelocity), staggerDuration);
     }
-    
+
 
     void ResetVelocity()
     {

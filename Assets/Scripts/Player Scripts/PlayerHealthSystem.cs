@@ -41,9 +41,33 @@ public class PlayerHealthSystem : MonoBehaviour
         TakeDamage(damageValue);
     }
 
+
+    //doing this logic here, because it has the references I need
+    void Update()
+    {
+        //I could use events for this, but I'm lazy
+        if(GameManagerSingleton.Instance.GamePaused)
+        {
+            characterController.enabled = false;
+            scripts.SetActive(false);
+            thirdPersonController.enabled = false;
+        }
+        else
+        {
+            characterController.enabled = true;
+            scripts.SetActive(true);
+            thirdPersonController.enabled = true;
+        }
+    }
+
     //Update this to handle enemy damage on bullet hit
     public void TakeDamage(float damageAmount)
     {
+        if(GameManagerSingleton.Instance.PlayerDead)
+        {
+            return;
+        }
+        
         //Play take damage sound here??
         currentHealth -= damageAmount;
 
@@ -54,6 +78,7 @@ public class PlayerHealthSystem : MonoBehaviour
             scripts.SetActive(false);
             thirdPersonController.enabled = false;
             //Player dies here
+            GameManagerSingleton.Instance.AnnouncePlayerDeath();
         }
     }
 }
