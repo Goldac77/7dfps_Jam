@@ -11,6 +11,7 @@ public class PlayerHealthSystem : MonoBehaviour
     [SerializeField] Image healthBar;
     [SerializeField] Image damageOverlay;
     [SerializeField] float maxDamageOverlayOpacity;
+    [SerializeField] PlayerAudioManager playerAudioManager;
     float currentDamageOpacity;
 
     [Header("Items to disable on death")]
@@ -67,6 +68,8 @@ public class PlayerHealthSystem : MonoBehaviour
         {
             return;
         }
+
+        playerAudioManager.PlayDamageAudio();
         
         //Play take damage sound here??
         currentHealth -= damageAmount;
@@ -79,6 +82,7 @@ public class PlayerHealthSystem : MonoBehaviour
             thirdPersonController.enabled = false;
             //Player dies here
             GameManagerSingleton.Instance.AnnouncePlayerDeath();
+            playerAudioManager.PlayDeathAudio();
         }
     }
 }

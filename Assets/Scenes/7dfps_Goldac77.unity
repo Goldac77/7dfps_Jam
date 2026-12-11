@@ -256,6 +256,7 @@ GameObject:
   m_Component:
   - component: {fileID: 56331421}
   - component: {fileID: 56331422}
+  - component: {fileID: 56331423}
   m_Layer: 8
   m_Name: Audio
   m_TagString: Untagged
@@ -375,6 +376,26 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &56331423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56331420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e9e4f25d7469b74c9103f7d998c23c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAudioManager
+  audioSource: {fileID: 56331422}
+  hurtAudio:
+  - {fileID: 8300000, guid: c0ad8247643a6df4eae9a2307cd769c1, type: 3}
+  - {fileID: 8300000, guid: 5f2a4011d4695a44aac0c999b1182e3e, type: 3}
+  deathAudio:
+  - {fileID: 8300000, guid: 332cfbf0f3e16134680c873d105631b3, type: 3}
+  minPitch: 0.7
+  maxPitch: 1.3
 --- !u!1001 &82919310
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7456,6 +7477,7 @@ MonoBehaviour:
   healthBar: {fileID: 1470900139}
   damageOverlay: {fileID: 952718414}
   maxDamageOverlayOpacity: 100
+  playerAudioManager: {fileID: 56331423}
   characterController: {fileID: 1762682265}
   scripts: {fileID: 920922052}
   thirdPersonController: {fileID: 1762682263}
