@@ -78,7 +78,6 @@ public class GameManagerSingleton : MonoBehaviour
     public void GoToMainMenu()
     {
         isStarted = false;
-        ResetCanvasStates();
         SceneLoaderSingleton.Instance.LoadScene(0);
     }
 
@@ -92,7 +91,6 @@ public class GameManagerSingleton : MonoBehaviour
 
     public void RestartLevel()
     {
-        ResetCanvasStates();
         SceneLoaderSingleton.Instance.RestartLevel();
     }
 
@@ -103,7 +101,7 @@ public class GameManagerSingleton : MonoBehaviour
         group.blocksRaycasts = visible;
     }
 
-    void ResetCanvasStates()
+    public void ResetCanvasStates()
     {
         isPaused = false;
         isDead = false;

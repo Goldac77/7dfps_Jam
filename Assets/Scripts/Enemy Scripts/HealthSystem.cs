@@ -12,6 +12,7 @@ public class HealthSystem : MonoBehaviour
     [SerializeField] Image healthBar;
     [SerializeField] BillboardCanvas billboardCanvas;
     [SerializeField] float damageStaggerDuration = 1f;
+    [SerializeField] EnemyAudioManager enemyAudioManager;
 
     public void AssignCamera(Transform camera)
     {
@@ -32,6 +33,7 @@ public class HealthSystem : MonoBehaviour
     public void TakeDamage(Vector3 point, Vector3 normal, float damageAmount)
     {
         currentHealth -= damageAmount;
+        enemyAudioManager.PlayDamageAudio();
         PlayBlood(point, normal);
         aiNavigation.ReactToDamage(damageStaggerDuration);
 
@@ -54,6 +56,7 @@ public class HealthSystem : MonoBehaviour
 
     void DeathSequence()
     {
+        enemyAudioManager.PlayDeathAudio();
         deathParticle.transform.SetParent(null);
         deathParticle.Play();
 

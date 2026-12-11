@@ -10,8 +10,11 @@ public class EnemySwarmManager : MonoBehaviour
     [SerializeField] GameObject enemyPrefab;
     [SerializeField] List<Transform> spawnPoints;
     Transform lastSpawnedPoint;
+    [SerializeField] bool distanceCheck;
     [SerializeField] float spawnInterval;
     [SerializeField] float spawnDistance;
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] List<AudioClip> spawnAudios = new List<AudioClip>();
 
     [Header("Player Settings")]
     [SerializeField] Transform mainCamera;
@@ -42,6 +45,11 @@ public class EnemySwarmManager : MonoBehaviour
         {
             Debug.LogError($"{this} Player object has not been assigned");
         }
+
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
     }
 
 
@@ -70,6 +78,7 @@ public class EnemySwarmManager : MonoBehaviour
     void SpawnEnemies()
     {
         Debug.Log($"{this} spawning enemies");
+        PlayAudio();
 
         StartCoroutine(spawnDistanceCoroutine());
     }
@@ -82,7 +91,22 @@ public class EnemySwarmManager : MonoBehaviour
             float distanceFromPlayer = Vector3.Distance(player.transform.position, point.position);
             SpawnPoint pointScript = point.GetComponent<SpawnPoint>();
 
-            if (distanceFromPlayer >= spawnDistance)
+            if (distanceCheck)
+            {
+                if (distanceFromPlayer >= spawnDistance)
+                {
+                    if (!pointScript.IsZoneOccupied())
+                    {
+                        GameObject enemy = Instantiate(enemyPrefab, point.position, Quaternion.identity);
+                        enemy.GetComponent<AiNavigation>().SetupEnemy(this);
+                        enemy.GetComponent<HealthSystem>().AssignCamera(mainCamera);
+
+                        lastSpawnedPoint = point;
+                        Debug.Log($"{this} Enemy spawned at {point.transform.name}");
+                    }
+                }
+            }
+            else
             {
                 if (!pointScript.IsZoneOccupied())
                 {
@@ -99,5 +123,24 @@ public class EnemySwarmManager : MonoBehaviour
         }
 
         Debug.Log($"{this} Done spawning enemies");
+    }
+
+    void PickRandomAudio()
+    {
+        int index = Random.Range(0, spawnAudios.Count);
+
+        audioSource.clip = spawnAudios[index];
+    }
+
+    void PlayAudio()
+    {
+        PickRandomAudio();
+
+        if (audioSource.isPlaying)
+        {
+            audioSource.Stop();
+        }
+
+        audioSource.Play();
     }
 }

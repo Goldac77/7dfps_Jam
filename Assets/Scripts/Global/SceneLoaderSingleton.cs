@@ -49,6 +49,8 @@ public class SceneLoaderSingleton : MonoBehaviour
 
         loadingCanvas.blocksRaycasts = false;
         isLoading = false;
+
+        GameManagerSingleton.Instance.ResetCanvasStates();
     }
 
     IEnumerator FadeCoroutine(float imageAlpha)
