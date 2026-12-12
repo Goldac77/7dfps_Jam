@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: a0fd37744c1b908409624a3ac2c0366e
+guid: de37b7ca0576c4f4484e89e9c241b356
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -10,8 +10,7 @@ TrueTypeFontImporter:
   includeFontData: 1
   fontNames:
   - Roboto
-  fallbackFontReferences:
-  - {fileID: 12800000, guid: 10366063971f934438bc49816f73d569, type: 3}
+  fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
   ascentCalculationMode: 1
@@ -20,10 +19,3 @@ TrueTypeFontImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 144839
-  packageName: Low Poly Shooter Pack - Free Sample
-  packageVersion: 2.0.0
-  assetPath: Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Fonts/Roboto-BlackItalic.ttf
-  uploadId: 469425
