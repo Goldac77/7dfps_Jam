@@ -1,7 +1,7 @@
 ﻿// Copyright 2021, Infima Games. All Rights Reserved.
 
-using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace InfimaGames.LowPolyShooterPack
 {
@@ -11,7 +11,7 @@ namespace InfimaGames.LowPolyShooterPack
         #region FIELDS SERIALIZED
 
         [Header("Audio Clips")]
-        
+
         [Tooltip("The audio clip that is played while walking.")]
         [SerializeField]
         private AudioClip audioClipWalking;
@@ -28,174 +28,226 @@ namespace InfimaGames.LowPolyShooterPack
         [Tooltip("How fast the player moves while running."), SerializeField]
         private float speedRunning = 9.0f;
 
-        #endregion
+        [Header("Mods")]
 
-        #region PROPERTIES
+        [Tooltip("Peak height of a jump, in meters."), SerializeField]
+        private float jumpHeight = 1.2f;
 
-        //Velocity.
-        private Vector3 Velocity
-        {
-            //Getter.
-            get => rigidBody.linearVelocity;
-            //Setter.
-            set => rigidBody.linearVelocity = value;
-        }
+        [Tooltip("How long after leaving a ledge you can still jump."), SerializeField]
+        private float coyoteTime = 0.1f;
+
+        [Tooltip("How early a jump press is remembered before landing."), SerializeField, Min(0.02f)]
+        private float jumpBufferTime = 0.12f;
+
+        [Tooltip("Extra gravity while falling. 1 = normal."), SerializeField, Min(1.0f)]
+        private float fallGravityMultiplier = 2.0f;
+
+        [Tooltip("The fastest the player can fall."), SerializeField]
+        private float maxFallSpeed = 40.0f;
+
+        [Tooltip("Layers that count as ground."), SerializeField]
+        private LayerMask groundLayers = ~0;
+
+        [Tooltip("The steepest slope you can stand on."), SerializeField, Range(0.0f, 89.0f)]
+        private float maxSlopeAngle = 50.0f;
+
+        [Tooltip("Keeps you attached to the ground on ramps and small drops."), SerializeField]
+        private float groundSnapDistance = 0.2f;
+
+        //Ground and jump state, set at runtime.
+        private Vector3 groundNormal = Vector3.up;
+        private float groundGap;
+        private Vector3 steepNormal;
+        private float coyoteTimer;
+        private float jumpBufferTimer;
+        private float ignoreGroundTimer;
 
         #endregion
 
         #region FIELDS
 
-        /// <summary>
-        /// Attached Rigidbody.
-        /// </summary>
         private Rigidbody rigidBody;
-        /// <summary>
-        /// Attached CapsuleCollider.
-        /// </summary>
         private CapsuleCollider capsule;
-        /// <summary>
-        /// Attached AudioSource.
-        /// </summary>
         private AudioSource audioSource;
-        
-        /// <summary>
-        /// True if the character is currently grounded.
-        /// </summary>
-        private bool grounded;
-
-        /// <summary>
-        /// Player Character.
-        /// </summary>
         private CharacterBehaviour playerCharacter;
-        /// <summary>
-        /// The player character's equipped weapon.
-        /// </summary>
         private WeaponBehaviour equippedWeapon;
-        
-        /// <summary>
-        /// Array of RaycastHits used for ground checking.
-        /// </summary>
+        private bool grounded;
         private readonly RaycastHit[] groundHits = new RaycastHit[8];
 
         #endregion
 
         #region UNITY FUNCTIONS
 
-        /// <summary>
-        /// Awake.
-        /// </summary>
         protected override void Awake()
         {
-            //Get Player Character.
             playerCharacter = ServiceLocator.Current.Get<IGameModeService>().GetPlayerCharacter();
         }
 
-        /// Initializes the FpsController on start.
-        protected override  void Start()
+        protected override void Start()
         {
-            //Rigidbody Setup.
             rigidBody = GetComponent<Rigidbody>();
             rigidBody.constraints = RigidbodyConstraints.FreezeRotation;
-            //Cache the CapsuleCollider.
             capsule = GetComponent<CapsuleCollider>();
 
-            //Audio Source Setup.
+            //Frictionless, so the player doesn't stick to walls in mid-air.
+            capsule.material = new PhysicsMaterial("PlayerFrictionless")
+            {
+                dynamicFriction = 0.0f,
+                staticFriction = 0.0f,
+                frictionCombine = PhysicsMaterialCombine.Minimum
+            };
+
             audioSource = GetComponent<AudioSource>();
             audioSource.clip = audioClipWalking;
             audioSource.loop = true;
         }
 
-        /// Checks if the character is on the ground.
-        private void OnCollisionStay()
-        {
-            //Bounds.
-            Bounds bounds = capsule.bounds;
-            //Extents.
-            Vector3 extents = bounds.extents;
-            //Radius.
-            float radius = extents.x - 0.01f;
-            
-            //Cast. This checks whether there is indeed ground, or not.
-            Physics.SphereCastNonAlloc(bounds.center, radius, Vector3.down,
-                groundHits, extents.y - radius * 0.5f, ~0, QueryTriggerInteraction.Ignore);
-            
-            //We can ignore the rest if we don't have any proper hits.
-            if (!groundHits.Any(hit => hit.collider != null && hit.collider != capsule)) 
-                return;
-            
-            //Store RaycastHits.
-            for (var i = 0; i < groundHits.Length; i++)
-                groundHits[i] = new RaycastHit();
-
-            //Set grounded. Now we know for sure that we're grounded.
-            grounded = true;
-        }
-			
         protected override void FixedUpdate()
         {
-            //Move.
+            float deltaTime = Time.fixedDeltaTime;
+
+            ignoreGroundTimer -= deltaTime;
+            CheckGround();
+
+            coyoteTimer = grounded ? coyoteTime : coyoteTimer - deltaTime;
+
             MoveCharacter();
-            
-            //Unground.
-            grounded = false;
+
+            jumpBufferTimer -= deltaTime;
         }
 
-        /// Moves the camera to the character, processes jumping and plays sounds every frame.
-        protected override  void Update()
+        protected override void Update()
         {
-            //Get the equipped weapon!
             equippedWeapon = playerCharacter.GetInventory().GetEquipped();
-            
-            //Play Sounds!
             PlayFootstepSounds();
+        }
+
+        #endregion
+
+        #region INPUT
+        public void OnJump(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+                jumpBufferTimer = jumpBufferTime;
         }
 
         #endregion
 
         #region METHODS
 
-        private void MoveCharacter()
+        private void CheckGround()
         {
-            #region Calculate Movement Velocity
+            bool wasGrounded = grounded;
+            grounded = false;
+            groundNormal = Vector3.up;
+            steepNormal = Vector3.zero;
+            groundGap = 0.0f;
 
-            //Get Movement Input!
-            Vector2 frameInput = playerCharacter.GetInputMovement();
-            //Calculate local-space direction by using the player's input.
-            var movement = new Vector3(frameInput.x, 0.0f, frameInput.y);
-            
-            //Running speed calculation.
-            if(playerCharacter.IsRunning())
-                movement *= speedRunning;
-            else
+            //Don't re-ground on the first few frames of a jump.
+            if (ignoreGroundTimer > 0.0f)
+                return;
+
+            Bounds bounds = capsule.bounds;
+            float radius = bounds.extents.x * 0.95f;
+            float restDistance = bounds.extents.y - radius;
+            float probe = wasGrounded ? groundSnapDistance : 0.05f;
+
+            int count = Physics.SphereCastNonAlloc(bounds.center, radius, Vector3.down,
+                groundHits, restDistance + probe, groundLayers, QueryTriggerInteraction.Ignore);
+
+            float closest = float.MaxValue;
+            for (int i = 0; i < count; i++)
             {
-                //Multiply by the normal walking speed.
-                movement *= speedWalking;
+                RaycastHit hit = groundHits[i];
+
+                //Skip ourselves, and anything already overlapping the cast.
+                if (hit.collider.attachedRigidbody == rigidBody || hit.distance <= 0.0f)
+                    continue;
+
+                //A sphere cast reports a slanted normal on step edges, so check the real surface too.
+                Vector3 normal = hit.normal;
+                Vector3 inward = -Vector3.ProjectOnPlane(normal, Vector3.up).normalized * 0.02f;
+                var ray = new Ray(hit.point + inward + Vector3.up * 0.05f, Vector3.down);
+                if (hit.collider.Raycast(ray, out RaycastHit surface, 0.1f))
+                    normal = surface.normal;
+
+                if (Vector3.Angle(normal, Vector3.up) > maxSlopeAngle)
+                {
+                    steepNormal = normal;
+                    continue;
+                }
+
+                if (hit.distance >= closest)
+                    continue;
+
+                closest = hit.distance;
+                grounded = true;
+                groundNormal = normal;
+                groundGap = Mathf.Max(0.0f, hit.distance - restDistance);
             }
-
-            //World space velocity calculation. This allows us to add it to the rigidbody's velocity properly.
-            movement = transform.TransformDirection(movement);
-
-            #endregion
-            
-            //Update Velocity.
-            Velocity = new Vector3(movement.x, 0.0f, movement.z);
         }
 
-        /// <summary>
-        /// Plays Footstep Sounds. This code is slightly old, so may not be great, but it functions alright-y!
-        /// </summary>
+        private void MoveCharacter()
+        {
+            Vector2 frameInput = playerCharacter.GetInputMovement();
+            var movement = new Vector3(frameInput.x, 0.0f, frameInput.y);
+            movement *= playerCharacter.IsRunning() ? speedRunning : speedWalking;
+            movement = transform.TransformDirection(movement);
+
+            Vector3 velocity = rigidBody.linearVelocity;
+
+            if (jumpBufferTimer > 0.0f && (grounded || coyoteTimer > 0.0f))
+            {
+                velocity = new Vector3(movement.x,
+                    Mathf.Sqrt(2.0f * -Physics.gravity.y * jumpHeight), movement.z);
+
+                grounded = false;
+                jumpBufferTimer = 0.0f;
+                coyoteTimer = 0.0f;
+                ignoreGroundTimer = 0.15f;
+            }
+            else if (grounded)
+            {
+                //No input gives zero velocity, so you stop dead.
+                velocity = Vector3.ProjectOnPlane(movement, groundNormal).normalized * movement.magnitude;
+
+                //Only snap across a real gap, so we don't push into step edges.
+                if (groundGap > 0.03f)
+                    velocity += Vector3.down * (groundGap / Time.fixedDeltaTime);
+            }
+            else
+            {
+                //Direct control in the air too, with no leftover momentum.
+                Vector3 horizontal = movement;
+
+                //Don't allow climbing slopes that are too steep.
+                Vector3 wall = Vector3.ProjectOnPlane(steepNormal, Vector3.up).normalized;
+                if (Vector3.Dot(horizontal, wall) < 0.0f)
+                    horizontal = Vector3.ProjectOnPlane(horizontal, wall);
+
+                velocity = new Vector3(horizontal.x, velocity.y, horizontal.z);
+
+                if (velocity.y < 0.0f)
+                    velocity += Physics.gravity * ((fallGravityMultiplier - 1.0f) * Time.fixedDeltaTime);
+
+                velocity.y = Mathf.Max(velocity.y, -maxFallSpeed);
+            }
+
+            //No gravity on the ground, so we don't slide down slopes.
+            rigidBody.useGravity = !grounded;
+            rigidBody.linearVelocity = velocity;
+        }
+
         private void PlayFootstepSounds()
         {
-            //Check if we're moving on the ground. We don't need footsteps in the air.
-            if (grounded && rigidBody.linearVelocity.sqrMagnitude > 0.1f)
+            Vector3 horizontal = Vector3.ProjectOnPlane(rigidBody.linearVelocity, Vector3.up);
+
+            if (grounded && horizontal.sqrMagnitude > 0.1f)
             {
-                //Select the correct audio clip to play.
                 audioSource.clip = playerCharacter.IsRunning() ? audioClipRunning : audioClipWalking;
-                //Play it!
                 if (!audioSource.isPlaying)
                     audioSource.Play();
             }
-            //Pause it if we're doing something like flying, or not moving!
             else if (audioSource.isPlaying)
                 audioSource.Pause();
         }

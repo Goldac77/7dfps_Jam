@@ -4151,6 +4151,16 @@ MonoBehaviour:
   audioClipRunning: {fileID: 8300000, guid: d2add02f58e61e640aba3ae9110591cb, type: 3}
   speedWalking: 4
   speedRunning: 6.8
+  jumpHeight: 2.5
+  coyoteTime: 0.5
+  jumpBufferTime: 0.12
+  fallGravityMultiplier: 2
+  maxFallSpeed: 40
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  maxSlopeAngle: 50
+  groundSnapDistance: 0.2
 --- !u!114 &6689789156589930482
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4304,9 +4314,9 @@ MonoBehaviour:
     m_ActionName: 'Player/Holster[/Keyboard/h,/XInputControllerWindows/rightShoulder]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6689789156589930482}
-        m_TargetAssemblyTypeName: InfimaGames.LowPolyShooterPack.Character, Assembly-CSharp
-        m_MethodName: OnTryJump
+      - m_Target: {fileID: 5275261052327000768}
+        m_TargetAssemblyTypeName: InfimaGames.LowPolyShooterPack.Movement, Assembly-CSharp
+        m_MethodName: OnJump
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
