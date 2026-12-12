@@ -11,7 +11,7 @@ public class GameManagerSingleton : MonoBehaviour
     [SerializeField] CanvasGroup pauseCanvas;
     [SerializeField] InputActionReference pauseButton;
     [SerializeField] AudioClip gameWonAudio;
-    AudioSource winAudioSource;
+    [SerializeField] AudioSource winAudioSource;
     bool isPaused;
     public bool GamePaused => isPaused;
     bool isStarted;
@@ -48,6 +48,7 @@ public class GameManagerSingleton : MonoBehaviour
             return;
         }
 
+        Time.timeScale = 0f;
         deathAnnounced = true;
         isDead = true;
         SetCanvasVisible(deathCanvas, true);
@@ -58,11 +59,6 @@ public class GameManagerSingleton : MonoBehaviour
     {
         isWin = true;
         isStarted = false;
-
-        if (winAudioSource == null)
-        {
-            winAudioSource = gameObject.AddComponent<AudioSource>();
-        }
 
         SetCanvasVisible(winCanvas, true);
         RefreshCursor();
@@ -173,6 +169,7 @@ public class GameManagerSingleton : MonoBehaviour
     {
         Cursor.visible = show;
         Cursor.lockState = show ? CursorLockMode.None : CursorLockMode.Locked;
+        EventSystem.current.SetSelectedGameObject(null);
     }
 
     void RefreshCursor()

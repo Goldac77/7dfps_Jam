@@ -11,6 +11,7 @@ public class Trigger : MonoBehaviour
 
     //Making two type of Trigger type so even if character is not moved by rigidbody it's work.
     public UnityEvent OnActivated;
+    public bool isLastTrigger;
 
     private BoxCollider Collider;
     private Bounds bounds;
@@ -64,6 +65,11 @@ public class Trigger : MonoBehaviour
         if(DisableTriggerAfterOnce)
             gameObject.SetActive(false);
         OnActivated.Invoke();
+
+        if(isLastTrigger)
+        {
+            GameManagerSingleton.Instance.AnnounceGameWin();
+        }
 
         #if UNITY_EDITOR
         passTimeCounter = passTime;

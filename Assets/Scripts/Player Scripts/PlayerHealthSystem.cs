@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 public class PlayerHealthSystem : MonoBehaviour
 {
+    [SerializeField] bool godMode;
     [SerializeField] float maxHealth;
     [SerializeField] float currentHealth;
     [SerializeField] float damageValue;
@@ -29,7 +30,6 @@ public class PlayerHealthSystem : MonoBehaviour
 
     void LateUpdate()
     {
-        healthBar.fillAmount = currentHealth / maxHealth;
         float opacityLimit = (225f - maxDamageOverlayOpacity) / 225f;
         currentDamageOpacity = opacityLimit - Mathf.Clamp01(currentHealth / maxHealth);
 
@@ -39,9 +39,19 @@ public class PlayerHealthSystem : MonoBehaviour
         damageOverlay.color = overlayColor;
     }
 
+    public void RefillHealth()
+    {
+        currentHealth = maxHealth;
+        healthBar.fillAmount = currentHealth / maxHealth;
+    }
+
     void OnParticleCollision(GameObject other)
     {
-        TakeDamage(damageValue);
+        if(!godMode)
+        {
+            TakeDamage(damageValue);
+        }
+        
     }
 
 
@@ -75,6 +85,7 @@ public class PlayerHealthSystem : MonoBehaviour
         
         //Play take damage sound here??
         currentHealth -= damageAmount;
+        healthBar.fillAmount = currentHealth / maxHealth;
 
         if (currentHealth <= 0)
         {

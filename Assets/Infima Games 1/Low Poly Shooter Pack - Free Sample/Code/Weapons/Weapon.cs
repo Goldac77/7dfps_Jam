@@ -86,6 +86,7 @@ namespace InfimaGames.LowPolyShooterPack
 
         [Header("Mods")]
         [Space]
+        [SerializeField] bool oneShotKill;
         [SerializeField] float damageAmount;
         [SerializeField] Camera mainCamera;
         [SerializeField] float raycastDistance;
@@ -264,7 +265,14 @@ namespace InfimaGames.LowPolyShooterPack
                 //Use blood splatter here
 
                 //reduce enemy health
-                enemyHitInfo.transform.GetComponent<HealthSystem>().TakeDamage(enemyHitInfo.point, enemyHitInfo.normal, damageAmount);
+                float finalDamage = damageAmount;
+
+                if(oneShotKill)
+                {
+                    finalDamage = 2000f;
+                }
+                
+                enemyHitInfo.transform.GetComponent<HealthSystem>().TakeDamage(enemyHitInfo.point, enemyHitInfo.normal, finalDamage);
 
                 Debug.DrawLine(ray.origin, enemyHitInfo.point, Color.green);
             }

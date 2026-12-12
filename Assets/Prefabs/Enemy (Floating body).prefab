@@ -10065,7 +10065,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AiAttack
   projectileParticle: {fileID: 4505286897516073581}
-  projectileVelocity: 50
+  projectileVelocity: 35
   firingDuration: 2
   firingInterval: 2
 --- !u!1 &4134301130285741490
@@ -31099,7 +31099,7 @@ ParticleSystem:
     z:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 50
+      scalar: 35
       minScalar: 0
       maxCurve:
         serializedVersion: 2

@@ -58,6 +58,11 @@ public class EnemySwarmManager : MonoBehaviour
         {
             audioSource = GetComponent<AudioSource>();
         }
+
+        if(mainCamera == null)
+        {
+            mainCamera = FindAnyObjectByType<Camera>().transform;
+        }
     }
 
 
@@ -76,7 +81,7 @@ public class EnemySwarmManager : MonoBehaviour
     }
 
 
-    void Start()
+    void OnEnable()
     {
         SpawnEnemies();
     }
