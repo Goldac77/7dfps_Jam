@@ -14,6 +14,7 @@ public class HealthSystem : MonoBehaviour
     [SerializeField] float damageStaggerDuration = 1f;
     [SerializeField] EnemyAudioManager enemyAudioManager;
 
+    public Action<GameObject> OnDeath;
     public void AssignCamera(Transform camera)
     {
         billboardCanvas.AssignBillboardCamera(camera);
@@ -59,6 +60,8 @@ public class HealthSystem : MonoBehaviour
         enemyAudioManager.PlayDeathAudio();
         deathParticle.transform.SetParent(null);
         deathParticle.Play();
+
+        OnDeath?.Invoke(gameObject);
 
         Destroy(gameObject);
     }

@@ -17,7 +17,7 @@ public class AiNavigation : MonoBehaviour
     {
         _enemySwarmManager = enemySwarmManager;
 
-        player = _enemySwarmManager.playerObject;
+        player = GameHelper.Character.gameObject;
         aiAttack.ReferenceSwarmManager(_enemySwarmManager);
         agent = GetComponent<NavMeshAgent>();
     }

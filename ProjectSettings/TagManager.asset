@@ -5,6 +5,11 @@ TagManager:
   serializedVersion: 3
   tags:
   - CinemachineTarget
+  - GasTank
+  - Target
+  - Metal
+  - Concrete
+  - ExplosiveBarrel
   layers:
   - Default
   - TransparentFX
@@ -15,7 +20,7 @@ TagManager:
   - Enemy
   - Inanimate
   - Player
-  - 
+  - EnemySurface
   - 
   - 
   - 
