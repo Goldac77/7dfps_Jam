@@ -8,6 +8,8 @@ public class SceneLoaderSingleton : MonoBehaviour
 
     [SerializeField] float fadeDuration = 0.5f;
     [SerializeField] CanvasGroup loadingCanvas;
+    [SerializeField] float loadDelay = 0.5f;
+
     bool isLoading;
     void Awake()
     {
@@ -41,7 +43,7 @@ public class SceneLoaderSingleton : MonoBehaviour
         isLoading = true;
         loadingCanvas.blocksRaycasts = true;
 
-        yield return new WaitForSecondsRealtime(1f); // let the click audio play, lol
+        yield return new WaitForSecondsRealtime(loadDelay); // let the click audio play, lol
 
         yield return FadeCoroutine(1f);
         yield return SceneManager.LoadSceneAsync(sceneIndex);

@@ -7,14 +7,19 @@ public class GameManagerSingleton : MonoBehaviour
     public static GameManagerSingleton Instance { private set; get; }
 
     [SerializeField] CanvasGroup deathCanvas;
+    [SerializeField] CanvasGroup winCanvas;
     [SerializeField] CanvasGroup pauseCanvas;
     [SerializeField] InputActionReference pauseButton;
+    [SerializeField] AudioClip gameWonAudio;
+    AudioSource winAudioSource;
     bool isPaused;
     public bool GamePaused => isPaused;
     bool isStarted;
     bool isDead;
     bool deathAnnounced;
+    bool isWin;
     public bool PlayerDead => isDead;
+    // play music on game win
 
     void Awake()
     {
@@ -30,10 +35,15 @@ public class GameManagerSingleton : MonoBehaviour
         ResetCanvasStates();
     }
 
+    void Start()
+    {
+        //Assign GameWin event handler here
+    }
+
     //Other scripts make the announcement
     public void AnnouncePlayerDeath()
     {
-        if(deathAnnounced)
+        if (deathAnnounced)
         {
             return;
         }
@@ -44,10 +54,31 @@ public class GameManagerSingleton : MonoBehaviour
         RefreshCursor();
     }
 
+    public void AnnounceGameWin()
+    {
+        isWin = true;
+        isStarted = false;
+
+        if (winAudioSource == null)
+        {
+            winAudioSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        SetCanvasVisible(winCanvas, true);
+        RefreshCursor();
+
+        winAudioSource.loop = true;
+        winAudioSource.playOnAwake = false;
+        winAudioSource.clip = gameWonAudio;
+        winAudioSource.mute = false;
+        winAudioSource.enabled = true;
+        winAudioSource.Play();
+    }
+
     public void AnnounceGameStart()
     {
         isStarted = true;
-        ResetCanvasStates();
+        RefreshCursor();
         deathAnnounced = false;
     }
 
@@ -78,6 +109,9 @@ public class GameManagerSingleton : MonoBehaviour
     public void GoToMainMenu()
     {
         isStarted = false;
+        isWin = false;
+        winAudioSource.mute = true;
+        winAudioSource.enabled = false;
         SceneLoaderSingleton.Instance.LoadScene(0);
     }
 
@@ -109,6 +143,7 @@ public class GameManagerSingleton : MonoBehaviour
 
         SetCanvasVisible(pauseCanvas, false);
         SetCanvasVisible(deathCanvas, false);
+        SetCanvasVisible(winCanvas, false);
 
         EventSystem.current.SetSelectedGameObject(null);
         RefreshCursor();
@@ -142,7 +177,12 @@ public class GameManagerSingleton : MonoBehaviour
 
     void RefreshCursor()
     {
-        SetCursor(!isStarted || isPaused || isDead);
+        SetCursor(!isStarted || isPaused || isDead || isWin);
+    }
+
+    void OnDestroy()
+    {
+        //Remove game in events here
     }
 
 }

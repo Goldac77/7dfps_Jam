@@ -260,11 +260,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAudioManager
   audioSource: {fileID: 3603201537130620129}
   hurtAudio:
-  - {fileID: 8300000, guid: e1be2280e1cfb91448f59a1722675021, type: 3}
+  - {fileID: 8300000, guid: bb6cdd13aeb95f743847b1cd460889bc, type: 3}
+  - {fileID: 8300000, guid: b599a24044b9fdf418157ac04d8cbffb, type: 3}
   deathAudio:
-  - {fileID: 8300000, guid: 1376119602cd55348bda55767ca92f4d, type: 3}
-  - {fileID: 8300000, guid: ee9254c8a1f8d694389a8b9e8f4362db, type: 3}
-  - {fileID: 8300000, guid: a21317409685a2c43aa476cbaa5001d3, type: 3}
+  - {fileID: 8300000, guid: ac6034ade498bb94b87620cdf6eac48b, type: 3}
+  - {fileID: 8300000, guid: 8671c908217edd64798ee06499e27561, type: 3}
+  - {fileID: 8300000, guid: b4da57e342a8b0945a71c7f56612efd7, type: 3}
   minPitch: 0.7
   maxPitch: 1.3
 --- !u!1 &2515111111262830993
