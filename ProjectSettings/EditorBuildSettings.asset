@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/Scenes/Main Menu.unity
     guid: 3a2f76b2b93893b46ae82832f592462a
   - enabled: 1
-    path: Assets/Scenes/7dfps_Goldac77.unity
-    guid: 164a7ff851ef2964aaedac5a5583c399
+    path: Assets/Scenes/Level1.unity
+    guid: 36e22b3c432ab0b4ca0680ae5afd4ddf
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

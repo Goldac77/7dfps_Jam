@@ -75,7 +75,7 @@ public class EnemySwarmManager : MonoBehaviour
 
 
     //Spawn only enemies that are a certain distance from the player??
-    void SpawnEnemies()
+    public void SpawnEnemies()
     {
         Debug.Log($"{this} spawning enemies");
         PlayAudio();
