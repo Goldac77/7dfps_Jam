@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class EnemySwarmManager : MonoBehaviour
 {
@@ -18,9 +19,16 @@ public class EnemySwarmManager : MonoBehaviour
 
     [Header("Player Settings")]
     [SerializeField] Transform mainCamera;
-    [SerializeField] GameObject player;
-    public GameObject playerObject => player;
+    //[SerializeField] GameObject player;
+    //public GameObject playerObject => player;
 
+    private List<GameObject> Instances = new();
+    [Header("Room Settings")]
+
+    public int MaximumCountAtOnce = 4;
+    public int CapacityCount = 10;
+
+    public UnityEvent OnQuotaReach;
     void OnValidate()
     {
         RefreshSpawnPoints();
@@ -28,25 +36,25 @@ public class EnemySwarmManager : MonoBehaviour
 
         if (spawnPoints.Count == 0)
         {
-            Debug.LogError($"{this} Enemy spawn points have not been set");
+            Debug.LogError($"{this} Enemy spawn points have not been set",gameObject);
         }
 
         if (spawnPoints.Count < 5)
         {
-            Debug.LogWarning($"{this} Recommend setting at least 8 spawn points");
+            Debug.LogWarning($"{this} Recommend setting at least 8 spawn points",this);
         }
 
         if (enemyPrefab == null)
         {
-            Debug.LogError($"{this} Enemy prefab has not been assigned");
+            Debug.LogError($"{this} Enemy prefab has not been assigned",this);
         }
 
-        if (player == null)
+        /*if (player == null)
         {
             Debug.LogError($"{this} Player object has not been assigned");
-        }
+        }*/
 
-        if (audioSource == null)
+        if (audioSource.gameObject == this)
         {
             audioSource = GetComponent<AudioSource>();
         }
@@ -70,59 +78,97 @@ public class EnemySwarmManager : MonoBehaviour
 
     void Start()
     {
-        Invoke(nameof(SpawnEnemies), 5f);
+        SpawnEnemies();
     }
 
 
+    Coroutine currentCoroutine;
     //Spawn only enemies that are a certain distance from the player??
     public void SpawnEnemies()
     {
         Debug.Log($"{this} spawning enemies");
-        PlayAudio();
 
-        StartCoroutine(spawnDistanceCoroutine());
+        if(currentCoroutine!=null)
+            StopCoroutine(currentCoroutine);
+        currentCoroutine = StartCoroutine(nameof(spawnDistanceCoroutine));
     }
 
     //Consider pooling this, where the enemies are moved to points, rather than instantiated
     IEnumerator spawnDistanceCoroutine()
     {
-        foreach (var point in spawnPoints)
+        while (true)
         {
-            float distanceFromPlayer = Vector3.Distance(player.transform.position, point.position);
-            SpawnPoint pointScript = point.GetComponent<SpawnPoint>();
-
-            if (distanceCheck)
+            Debug.Log(spawnPoints.Count,gameObject);
+            foreach (var point in spawnPoints)
             {
-                if (distanceFromPlayer >= spawnDistance)
+                while (Instances.Count > MaximumCountAtOnce)
+                {
+                    Debug.Log("Waiting for enemy killing");
+                    yield return Awaitable.EndOfFrameAsync();
+                }
+
+                if(CapacityCount<1)
+                {
+                    Debug.Log("Waiting for enemy extincion");
+                    while(Instances.Count!=0)
+                        yield return Awaitable.EndOfFrameAsync();
+
+                    break;
+                }
+
+                float distanceFromPlayer = Vector3.Distance(GameHelper.Character.position, point.position);
+                SpawnPoint pointScript = point.GetComponent<SpawnPoint>();
+
+                if (distanceCheck)
+                {
+                    if (distanceFromPlayer >= spawnDistance)
+                    {
+                        if (!pointScript.IsZoneOccupied())
+                        {
+                            SpawnEnemy(point);
+                        }
+                    }
+                }
+                else
                 {
                     if (!pointScript.IsZoneOccupied())
                     {
-                        GameObject enemy = Instantiate(enemyPrefab, point.position, Quaternion.identity);
-                        enemy.GetComponent<AiNavigation>().SetupEnemy(this);
-                        enemy.GetComponent<HealthSystem>().AssignCamera(mainCamera);
-
-                        lastSpawnedPoint = point;
-                        Debug.Log($"{this} Enemy spawned at {point.transform.name}");
+                        SpawnEnemy(point);
                     }
                 }
-            }
-            else
-            {
-                if (!pointScript.IsZoneOccupied())
-                {
-                    GameObject enemy = Instantiate(enemyPrefab, point.position, Quaternion.identity);
-                    enemy.GetComponent<AiNavigation>().SetupEnemy(this);
-                    enemy.GetComponent<HealthSystem>().AssignCamera(mainCamera);
 
-                    lastSpawnedPoint = point;
-                    Debug.Log($"{this} Enemy spawned at {point.transform.name}");
-                }
+                yield return new WaitForSeconds(spawnInterval);
             }
 
-            yield return new WaitForSeconds(spawnInterval);
+            if(CapacityCount<1&&Instances.Count==0) break;
+
+            yield return new WaitForSeconds(.5f);
+            Debug.Log($"{this} Done spawning enemies");
         }
 
-        Debug.Log($"{this} Done spawning enemies");
+        OnQuotaReach?.Invoke();  
+    }
+
+    private void SpawnEnemy(Transform point)
+    {
+        GameObject enemy = Instantiate(enemyPrefab, point.position, Quaternion.identity);
+        enemy.GetComponent<AiNavigation>().SetupEnemy(this);
+        var healthsys = enemy.GetComponent<HealthSystem>();
+        healthsys.AssignCamera(mainCamera);
+
+
+        Instances.Add(enemy);
+        healthsys.OnDeath += (go) =>
+        {
+            Instances.Remove(go);
+            CapacityCount--;
+        };
+
+        audioSource.transform.position = point.position;
+        PlayAudio();
+
+        lastSpawnedPoint = point;
+        Debug.Log($"{this} Enemy spawned at {point.transform.name}");
     }
 
     void PickRandomAudio()

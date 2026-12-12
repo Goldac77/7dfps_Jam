@@ -56,4 +56,9 @@ public class Door : MonoBehaviour
         }
     }
 
+    public void SetCanOpen(bool set)
+    {
+        CanOpen = set;
+    }
+
 }

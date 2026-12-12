@@ -56,6 +56,6 @@ public class AiAttack : MonoBehaviour
     public void ReferenceSwarmManager(EnemySwarmManager enemySwarmManagerReference)
     {
         enemySwarmManager = enemySwarmManagerReference;
-        player = enemySwarmManager.playerObject;
+        player = GameHelper.Character.gameObject;
     }
 }

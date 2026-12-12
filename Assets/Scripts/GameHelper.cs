@@ -1,3 +1,4 @@
+using InfimaGames.LowPolyShooterPack;
 using UnityEngine;
 
 public class GameHelper : MonoBehaviour
@@ -7,8 +8,9 @@ public class GameHelper : MonoBehaviour
     void Awake()
     {
         //Trying to find Character Transform By Any Attached Script to Character.
-        Character = FindAnyObjectByType<MatchCameraRotation>().transform.parent;
+        Character = FindAnyObjectByType<Movement>().transform;
     }
+
     public void CallFractureBatched(Transform parent)
     {
         foreach (var item in parent.GetComponentsInChildren<Fracture>())
