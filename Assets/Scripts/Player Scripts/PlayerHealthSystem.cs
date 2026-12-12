@@ -1,3 +1,5 @@
+using System;
+using InfimaGames.LowPolyShooterPack;
 using StarterAssets;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -15,9 +17,9 @@ public class PlayerHealthSystem : MonoBehaviour
     float currentDamageOpacity;
 
     [Header("Items to disable on death")]
-    [SerializeField] CharacterController characterController;
-    [SerializeField] GameObject scripts;
-    [SerializeField] ThirdPersonController thirdPersonController;
+    [SerializeField] Movement movementScript;
+    [SerializeField] Character characterScript;
+    [SerializeField] CameraLook cameraLookScript; 
 
     void Start()
     {
@@ -49,15 +51,15 @@ public class PlayerHealthSystem : MonoBehaviour
         //I could use events for this, but I'm lazy
         if(GameManagerSingleton.Instance.GamePaused)
         {
-            characterController.enabled = false;
-            scripts.SetActive(false);
-            thirdPersonController.enabled = false;
+            characterScript.enabled = false;
+            movementScript.enabled = false;
+            cameraLookScript.enabled = false;
         }
         else
         {
-            characterController.enabled = true;
-            scripts.SetActive(true);
-            thirdPersonController.enabled = true;
+            characterScript.enabled = true;
+            movementScript.enabled = true;
+            cameraLookScript.enabled = true;
         }
     }
 
@@ -77,12 +79,12 @@ public class PlayerHealthSystem : MonoBehaviour
         if (currentHealth <= 0)
         {
             Debug.Log($"You die here");
-            characterController.enabled = false;
-            scripts.SetActive(false);
-            thirdPersonController.enabled = false;
             //Player dies here
             GameManagerSingleton.Instance.AnnouncePlayerDeath();
             playerAudioManager.PlayDeathAudio();
+            characterScript.enabled = false;
+            movementScript.enabled = false;
+            cameraLookScript.enabled = false;
         }
     }
 }
