@@ -356,12 +356,12 @@ MonoBehaviour:
   prefabCasing: {fileID: 1492315059354262, guid: b1995a53a949fac4db5722fc1df9efe4, type: 3}
   prefabProjectile: {fileID: 1086664671600574, guid: 5953171a59c27394e9ad5cbb564affa8, type: 3}
   controller: {fileID: 22100000, guid: 257eac322a7afde43bfa9aa9e60baa84, type: 2}
-  spriteBody: {fileID: 876290756027133943, guid: 973d023662711e5448396f5e4a0f7d9a, type: 3}
-  audioClipHolster: {fileID: 8300000, guid: 79a25cc9bcf5a6944a24347313492f26, type: 3}
-  audioClipUnholster: {fileID: 8300000, guid: bc3b59c82b0482d4d81975de9bca7f6a, type: 3}
-  audioClipReload: {fileID: 8300000, guid: fb68b6e4324dd934d98a6e5baf5c351c, type: 3}
-  audioClipReloadEmpty: {fileID: 8300000, guid: 3febfbff1f0e5f9488514940d1b37a1e, type: 3}
-  audioClipFireEmpty: {fileID: 8300000, guid: d21fca7254fd76946ad0c33c20c1b638, type: 3}
+  spriteBody: {fileID: 21300000, guid: 5de2ff934a8b3ea4ebfe923a6f958686, type: 3}
+  audioClipHolster: {fileID: 8300000, guid: 8c4ede782a70c6e4b9e515d40d6e6e69, type: 3}
+  audioClipUnholster: {fileID: 8300000, guid: 4aaa78b2722c0344cb0363a3980adf64, type: 3}
+  audioClipReload: {fileID: 8300000, guid: 125edb9e36f963249bc792cca38492b1, type: 3}
+  audioClipReloadEmpty: {fileID: 8300000, guid: c565065df3907944b8b58f0d27066ba8, type: 3}
+  audioClipFireEmpty: {fileID: 8300000, guid: 0c187ee2790c74c4e9985aa1ee1a12d5, type: 3}
   damageAmount: 15
   mainCamera: {fileID: 0}
   raycastDistance: 50
@@ -1315,12 +1315,12 @@ MonoBehaviour:
   prefabCasing: {fileID: 1492315059354262, guid: c638dfae3f3edf843b2614dae230a771, type: 3}
   prefabProjectile: {fileID: 1086664671600574, guid: 5953171a59c27394e9ad5cbb564affa8, type: 3}
   controller: {fileID: 22100000, guid: 1288116e5192cd84b808721e453eb7e7, type: 2}
-  spriteBody: {fileID: 8421904104058376703, guid: ae29205b9fd071043a11ab7dfcb8b737, type: 3}
-  audioClipHolster: {fileID: 8300000, guid: 79a25cc9bcf5a6944a24347313492f26, type: 3}
-  audioClipUnholster: {fileID: 8300000, guid: bc3b59c82b0482d4d81975de9bca7f6a, type: 3}
-  audioClipReload: {fileID: 8300000, guid: fb68b6e4324dd934d98a6e5baf5c351c, type: 3}
-  audioClipReloadEmpty: {fileID: 8300000, guid: 3febfbff1f0e5f9488514940d1b37a1e, type: 3}
-  audioClipFireEmpty: {fileID: 8300000, guid: d21fca7254fd76946ad0c33c20c1b638, type: 3}
+  spriteBody: {fileID: 21300000, guid: bcc477d9e47ffcf41acc147a6fc51cf9, type: 3}
+  audioClipHolster: {fileID: 8300000, guid: 8c4ede782a70c6e4b9e515d40d6e6e69, type: 3}
+  audioClipUnholster: {fileID: 8300000, guid: 4aaa78b2722c0344cb0363a3980adf64, type: 3}
+  audioClipReload: {fileID: 8300000, guid: 778c7be53403f9e45804f5a61a13a3e6, type: 3}
+  audioClipReloadEmpty: {fileID: 8300000, guid: 1fe5c2e1733f354428fe88c1a7cbafe4, type: 3}
+  audioClipFireEmpty: {fileID: 8300000, guid: 0c187ee2790c74c4e9985aa1ee1a12d5, type: 3}
   damageAmount: 10
   mainCamera: {fileID: 0}
   raycastDistance: 50
@@ -1779,7 +1779,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 1
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: -6908991608639141670, guid: 740de7d987d4eac49b15263fa0b39067, type: 3}
+  m_Mesh: {fileID: 4300000, guid: b0299d1388028864e9874bcacb6c2123, type: 3}
   m_Bones:
   - {fileID: 4235724154428827939}
   - {fileID: 2311921129280645750}
@@ -4147,8 +4147,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ba9a63e484e8f142b3b13cfd976e290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  audioClipWalking: {fileID: 8300000, guid: 89bc931939b6a244d835a6d106bfa199, type: 3}
-  audioClipRunning: {fileID: 8300000, guid: 5d4f2d46f9a302744af70d39ca827560, type: 3}
+  audioClipWalking: {fileID: 8300000, guid: 74abbbf1b1724e34b894191db38e10a0, type: 3}
+  audioClipRunning: {fileID: 8300000, guid: d2add02f58e61e640aba3ae9110591cb, type: 3}
   speedWalking: 4
   speedRunning: 6.8
   jumpHeight: 2.5
@@ -4190,7 +4190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2bd74ba84b94cd4bbb9b189a5e89fba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canvasPrefab: {fileID: 5393623835024644669, guid: e13815b2447ef5f46939cdf11541c475, type: 3}
+  canvasPrefab: {fileID: 5393623835024644669, guid: 281286db098dd82498caf8087d03f275, type: 3}
 --- !u!114 &5709830588708391081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4512,7 +4512,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7641231232611897382}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 10e9096799ddfa64f91071c3aeff3efe, type: 3}
   m_Name: 
