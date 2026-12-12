@@ -16,4 +16,10 @@ public class GameHelper : MonoBehaviour
             item.CauseFracture();
         }
     }
+
+    public void ChangeScene(int index)
+    {
+        SceneController.ChangeScene(index);
+    }
+    public void ChangeSceneWithName(string name)=>SceneController.ChangeSceneWithName(name);
 }

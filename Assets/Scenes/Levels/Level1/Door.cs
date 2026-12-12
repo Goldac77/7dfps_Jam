@@ -1,5 +1,6 @@
 using UnityEngine;
 using PrimeTween;
+using UnityEngine.Events;
 
 public class Door : MonoBehaviour
 {
@@ -15,6 +16,8 @@ public class Door : MonoBehaviour
     public bool CanOpen;
 
     public new Collider collider;
+
+    public UnityEvent OnOpen,OnClose;
     void Awake()
     {
         collider = GetComponent<Collider>();
@@ -39,6 +42,8 @@ public class Door : MonoBehaviour
             current = Tween.LocalPosition(transform,Origin+Offset,0.7f,ease);
             current.OnComplete(()=>collider.enabled =true);
             Open = true;
+
+            OnOpen.Invoke();
         }
         else if(!shouldOpen && Open)
         {
@@ -46,6 +51,8 @@ public class Door : MonoBehaviour
             current = Tween.LocalPosition(transform,Origin,0.7f,ease);
             collider.enabled = true;
             Open = false;
+
+            OnClose.Invoke();
         }
     }
 

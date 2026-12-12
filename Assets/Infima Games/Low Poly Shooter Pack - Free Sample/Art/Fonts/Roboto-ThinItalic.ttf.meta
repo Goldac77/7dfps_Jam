@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 10366063971f934438bc49816f73d569
+guid: 75d78f1d4f4260046bae5f6f0b839029
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -19,10 +19,3 @@ TrueTypeFontImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 144839
-  packageName: Low Poly Shooter Pack - Free Sample
-  packageVersion: 2.0.0
-  assetPath: Assets/Infima Games/Low Poly Shooter Pack - Free Sample/Art/Fonts/Roboto-ThinItalic.ttf
-  uploadId: 469425
